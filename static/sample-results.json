@@ -1,0 +1,33 @@
+{
+  "restaurants": [
+    {
+      "name": "恵比壽ビヤホール",
+      "address": "東京都渋谷区恵比寿南1-1-1 ヒューマックス恵比寿ビル B1F",
+      "url": "https://tabelog.com/tokyo/A1303/A130302/13166287/party/",
+      "business_type": "ビアホール・ビアバー",
+      "customer_price": "4,000〜4,999円",
+      "course_name": "◆カジュアルコース◆120分飲み放題◆おつまみやお肉など6皿◆5,000円（税込）",
+      "sapporo_product": "ヱビスビール（サッポロビール）",
+      "source_site": "食べログ",
+      "source_urls": [
+        "https://tabelog.com/tokyo/A1303/A130302/13166287/",
+        "https://tabelog.com/tokyo/A1303/A130302/13166287/party/"
+      ],
+      "verification_note": "恵比寿南の住所、ビアホール業態、ディナー客単価、ヱビスビール、120分飲み放題付きコースを確認できる画面例です。"
+    }
+  ],
+  "message": "画面確認用のサンプルです。最新情報の検索結果ではありません。",
+  "search_criteria": {
+    "area": "東京都渋谷区恵比寿・恵比寿西・恵比寿南",
+    "max_results": 8,
+    "business_type": "ビアホール・ビアバー",
+    "customer_budget": "4,000〜5,000円"
+  },
+  "consulted_sources": [
+    "https://tabelog.com/tokyo/A1303/A130302/13166287/",
+    "https://tabelog.com/tokyo/A1303/A130302/13166287/party/"
+  ],
+  "generated_at": "2026-07-26T08:30:00+09:00",
+  "model": "サンプル",
+  "sample": true
+}

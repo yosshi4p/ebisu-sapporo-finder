@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="恵比寿でサッポロビールと飲み放題付きコースを提供する飲食店を、希望件数・業態・客単価から検索するAIエージェントです。" />
+  <title>恵比寿 サッポロ飲み放題 Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">AI APP LAB</p>
+      <h1>恵比寿 サッポロ飲み放題 Finder</h1>
+      <p class="lead">
+        希望件数・業態・客単価を選ぶと、飲食店情報サイトをAIが調べ、条件を確認できた店舗だけを一覧にします。
+      </p>
+      <div class="criteria" aria-label="検索条件">
+        <span>恵比寿エリア</span>
+        <span>サッポロビール取扱い</span>
+        <span>飲み放題付き料理コース</span>
+      </div>
+    </section>
+
+    <section class="panel search-panel" aria-labelledby="search-title">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">SEARCH</p>
+          <h2 id="search-title">希望条件を選択</h2>
+        </div>
+        <span id="modelBadge" class="model-badge">AI検索</span>
+      </div>
+
+      <form id="searchForm">
+        <div class="form-grid">
+          <label>
+            <span>エリア</span>
+            <input id="area" name="area" value="東京都渋谷区恵比寿・恵比寿西・恵比寿南" maxlength="100" required />
+          </label>
+
+          <label>
+            <span>サッポロ商品の条件</span>
+            <input id="beerCondition" name="beer_condition" value="サッポロビールの商品（黒ラベル、ヱビス等）" maxlength="160" required />
+          </label>
+
+          <label>
+            <span>抽出する希望件数</span>
+            <input id="maxResults" name="max_results" type="number" min="1" max="15" value="8" required />
+          </label>
+
+          <label>
+            <span>希望する業態</span>
+            <select id="businessType" name="business_type">
+              <option value="指定なし" selected>指定なし</option>
+              <option value="居酒屋">居酒屋</option>
+              <option value="焼き鳥・焼きとん">焼き鳥・焼きとん</option>
+              <option value="ビアホール・ビアバー">ビアホール・ビアバー</option>
+              <option value="和食">和食</option>
+              <option value="焼肉">焼肉</option>
+              <option value="イタリアン・洋食">イタリアン・洋食</option>
+              <option value="中華料理">中華料理</option>
+            </select>
+          </label>
+
+          <label>
+            <span>希望する客単価</span>
+            <select id="customerBudget" name="customer_budget">
+              <option value="指定なし" selected>指定なし</option>
+              <option value="3,000円未満">3,000円未満</option>
+              <option value="3,000〜4,000円">3,000〜4,000円</option>
+              <option value="4,000〜5,000円">4,000〜5,000円</option>
+              <option value="5,000〜7,000円">5,000〜7,000円</option>
+              <option value="7,000〜10,000円">7,000〜10,000円</option>
+              <option value="10,000円以上">10,000円以上</option>
+            </select>
+          </label>
+
+          <label id="passwordWrap" class="hidden">
+            <span>検索パスワード</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" />
+          </label>
+        </div>
+
+        <p class="fixed-condition">
+          ※ 客単価は、コース料金ではなく、掲載サイトのディナー予算・平均利用予算を優先します。
+        </p>
+
+        <div class="actions">
+          <button id="searchButton" class="button button-primary" type="submit">この条件でAI検索</button>
+          <button id="sampleButton" class="button" type="button">サンプルを見る</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultPanel" class="panel result-panel hidden" aria-live="polite">
+      <div class="section-title-row result-heading">
+        <div>
+          <p class="section-kicker">RESULT</p>
+          <h2>検索結果</h2>
+          <p id="resultMeta" class="result-meta"></p>
+        </div>
+        <button id="csvButton" class="button button-small hidden" type="button">CSVダウンロード</button>
+      </div>
+
+      <div id="statusMessage" class="status-message"></div>
+
+      <div id="tableWrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>店名</th>
+              <th>住所</th>
+              <th>業態</th>
+              <th>客単価</th>
+              <th>コース名</th>
+              <th>URL</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+
+      <details id="sourceDetails" class="source-details hidden">
+        <summary>確認に使った情報を見る</summary>
+        <div id="sourceContent"></div>
+      </details>
+    </section>
+
+    <section class="notice">
+      <strong>ご注意</strong>
+      <p>
+        ビール銘柄、コース内容、客単価、価格、営業状況は変更されることがあります。予約前にリンク先と店舗への確認をお願いします。
+      </p>
+    </section>
+  </main>
+
+  <footer>© 一本吉夫 AIアプリ研究所</footer>
+</body>
+</html>
